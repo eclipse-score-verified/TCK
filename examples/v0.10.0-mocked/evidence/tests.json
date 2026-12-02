@@ -1,0 +1,12 @@
+{
+  "reference_integration_commit": "ca2a5f03724780be3cebf3d80e0c9c0c6fa64eb2",
+  "modules": {
+    "score_baselibs": "41f5a4c92163dc1f597116094ed34881ddee7fa3",
+    "score_communication": "c0ffee0000000000000000000000000000000001",
+    "score_logging": "c0ffee0000000000000000000000000000000002",
+    "score_lifecycle": "c0ffee0000000000000000000000000000000003",
+    "score_persistency": "c0ffee0000000000000000000000000000000004",
+    "score_time": "c0ffee0000000000000000000000000000000005"
+  },
+  "bazel_exit_code": 0
+}

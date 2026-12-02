@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests"><testsuite name="ITF" errors="0" failures="0" skipped="0" tests="1" time="1.000"><testcase classname="" name="test_logging_showcase" file="platform_integration_tests/logging/test_logging_showcase.py" time="1.000"/></testsuite></testsuites>
