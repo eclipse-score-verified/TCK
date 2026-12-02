@@ -1,0 +1,190 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "SBOM for S-CORE verification",
+  "documentNamespace": "https://eclipse.dev/score/spdx/tck-mocked-example-v0.10.0",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-score-baselibs",
+      "name": "score_baselibs",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_baselibs@0.2.17"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "41f5a4c92163dc1f597116094ed34881ddee7fa3"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "41f5a4c92163dc1f597116094ed34881ddee7fa3"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "0"
+        }
+      ],
+      "versionInfo": "0.2.17"
+    },
+    {
+      "SPDXID": "SPDXRef-score-communication",
+      "name": "score_communication",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_communication@0.6.0"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "c5efd74f64c42ea3c60e19a1a3d5456a47ed1115"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "c0ffee0000000000000000000000000000000001"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "3"
+        }
+      ],
+      "versionInfo": "0.6.0"
+    },
+    {
+      "SPDXID": "SPDXRef-score-logging",
+      "name": "score_logging",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_logging@0.2.6"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "72ef907bb48e4b007b34f145f1383ea1469bcd6d"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "c0ffee0000000000000000000000000000000002"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "1"
+        }
+      ],
+      "versionInfo": "0.2.6"
+    },
+    {
+      "SPDXID": "SPDXRef-score-lifecycle",
+      "name": "score_lifecycle",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_lifecycle@0.10.0"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "2afae116992d11dd15d8eac5a271790ee1234e37"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "c0ffee0000000000000000000000000000000003"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "2"
+        }
+      ],
+      "versionInfo": "0.10.0"
+    },
+    {
+      "SPDXID": "SPDXRef-score-persistency",
+      "name": "score_persistency",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_persistency@0.4.0"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "0fe1dc7c8dff24dd78b7368f247f7ba3421c5944"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "c0ffee0000000000000000000000000000000004"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "1"
+        }
+      ],
+      "versionInfo": "0.4.0"
+    },
+    {
+      "SPDXID": "SPDXRef-score-time",
+      "name": "score_time",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/score_time@0.3.1"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-base-commit",
+          "referenceLocator": "94efbf738ed6529f2cd859f827c26fd6723951c0"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-head-commit",
+          "referenceLocator": "c0ffee0000000000000000000000000000000005"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "score-tck-commits-ahead",
+          "referenceLocator": "1"
+        }
+      ],
+      "versionInfo": "0.3.1"
+    }
+  ],
+  "relationships": [],
+  "creationInfo": {
+    "created": "2026-11-25T00:00:00Z",
+    "creators": [
+      "Tool: score-tck-0.1.0"
+    ]
+  }
+}
