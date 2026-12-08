@@ -36,6 +36,16 @@ module carries them. The release tags alone do not build the platform tests, so 
 vendor can add the patches as commits on top of the release commit; like other
 own commits, they are allowed.
 
+To add them, run in each module checkout, with the module's patches from the
+`reference_integration` checkout (the report then shows "Commits on top: 1"):
+
+```sh
+git apply --index -p1 ../reference_integration/patches/<module>/*.patch
+git commit -m "Apply reference_integration patches"
+```
+
+Then run `tck sbom` again, so the SBOM records the new commit.
+
 Every step writes its evidence also when it fails, so a failed run still ends in
 a signed NON-CONFORMANT report.
 
@@ -49,6 +59,9 @@ Needed: the module git repositories (with upstream history), a
 to the public upstream repositories (the tool fetches upstream `main` to compare).
 
 ```sh
+# reference_integration needs no history: a shallow clone of the release tag is enough
+git clone --depth 1 --branch v0.10.0 https://github.com/eclipse-score/reference_integration.git ../reference_integration
+
 bazel run //:cli -- sbom --baseline baselines/v0.10.0.json --baseline-sbom score-v0.10.0.spdx.json \
     --module score_baselibs=../baselibs --module score_communication=../communication \
     --module score_logging=../logging --module score_lifecycle=../lifecycle \

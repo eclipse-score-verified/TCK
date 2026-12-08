@@ -14,7 +14,8 @@
     "score_communication",
     "score_logging",
     "score_lifecycle",
-    "score_persistency"
+    "score_persistency",
+    "score_time"
   ],
   "tests": {
     "bazel_args": ["--config=linux-x86_64"],

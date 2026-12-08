@@ -194,6 +194,19 @@ class TckTest(unittest.TestCase):
         report = bundle.bundle(self.out, self.baseline, self.key)
         self.assertIn("score_a: platform integration tests failed or did not run", report["errors"])
 
+    def test_only_skipped_test_cases_do_not_pass(self):
+        self.make_bundle()
+        (self.out / "junit/pit/a/test/test.xml").write_text(
+            '<testsuite><testcase name="t"><skipped/></testcase></testsuite>')
+        report = bundle.bundle(self.out, self.baseline, self.key)
+        self.assertIn("score_a: platform integration tests failed or did not run", report["errors"])
+
+    def test_test_command_fails_when_bazel_does_not_reach_the_tests(self):
+        sbom.generate(self.baseline, self.vendor, self.out)
+        self.fake_bazel()
+        (self.tmp / "bin" / "bazel").write_text("#!/bin/sh\nexit 1\n")
+        self.assertEqual(runner.run(self.baseline, self.ref_int, self.vendor, self.out), 1)
+
     def test_modified_reference_integration_is_refused(self):
         sbom.generate(self.baseline, self.vendor, self.out)
         (self.ref_int / "tests").write_text("edited")

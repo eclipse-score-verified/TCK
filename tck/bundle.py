@@ -12,13 +12,14 @@ SIG = MANIFEST + ".sig"
 
 
 def _junit(junit_dir, prefix):
-    """(number of test cases, number failed) below junit/<prefix>."""
-    total = failed = 0
+    """(number of test cases, number failed, number skipped) below junit/<prefix>."""
+    total = failed = skipped = 0
     for xml in (junit_dir / prefix).rglob("test.xml"):
         for case in ET.parse(xml).getroot().iter("testcase"):
             total += 1
             failed += case.find("failure") is not None or case.find("error") is not None
-    return total, failed
+            skipped += case.find("skipped") is not None
+    return total, failed, skipped
 
 
 def evaluate(out_dir, baseline):
@@ -60,9 +61,9 @@ def evaluate(out_dir, baseline):
         if name in baseline["gaps"]:
             entry["test"] = "gap: " + baseline["gaps"][name]
         elif prefix:
-            total, failed = _junit(out / "junit", prefix)
-            entry["test"] = f"{total - failed}/{total} passed"
-            if total == 0 or failed:
+            total, failed, skipped = _junit(out / "junit", prefix)
+            entry["test"] = f"{total - failed - skipped}/{total} passed" + (f", {skipped} skipped" if skipped else "")
+            if total == skipped or failed:
                 entry["test"] = "fail: " + entry["test"]
                 problems.append("platform integration tests failed or did not run")
         else:

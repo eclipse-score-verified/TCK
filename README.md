@@ -23,6 +23,8 @@ bazel run //:cli -- verify ...   # S-CORE Verified: check a received bundle
 
 Process, commands and the report format: [docs/process.md](docs/process.md).
 Diagram: [docs/process.drawio](docs/process.drawio).
+A passing bundle from mocked evidence, and the list of files to upload:
+[examples/v0.10.0-mocked](examples/v0.10.0-mocked/README.md).
 
 Requires Bazel, git and OpenSSH 8.1+ (`ssh-keygen -Y`). Bazel provides the Python
 toolchain. Run the tool only through Bazel, not with `python3 -m tck`.

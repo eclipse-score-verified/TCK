@@ -37,8 +37,9 @@ def main(argv=None):
     if args.command == "sbom":
         errors = sbom.generate(baseline, paths, args.out, args.product_sbom)
     elif args.command == "test":
-        runner.run(baseline, args.ref_int, paths, args.out)
-        return 0  # results are judged by 'bundle' / 'verify'
+        code = runner.run(baseline, args.ref_int, paths, args.out)
+        # test failures (3) are judged by 'bundle' / 'verify'; anything but 0 or 3 means no results
+        errors = [] if code in (0, 3) else [f"bazel did not reach the tests (exit code {code})"]
     elif args.command == "bundle":
         errors = bundle.bundle(args.out, baseline, args.key)["errors"]
     else:
